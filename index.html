@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101510" />
+  <title>Tempest: New World</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d9ecbd'/%3E%3Cpath d='M32 10l5 17 17 5-17 5-5 17-5-17-17-5 17-5z' fill='%23233126'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="Tempest home"><span class="brand-mark">✦</span><span>TEMPEST<small>NEW WORLD</small></span></a>
+      <div class="realm-label">REALM 07 <span class="live-dot"></span></div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="home"><span>⌂</span>Settlement</button>
+        <button class="nav-item" data-view="character"><span>◈</span>Character</button>
+        <button class="nav-item" data-view="skills"><span>✧</span>Skill tree <i class="nav-count" id="skillNavCount">1</i></button>
+        <button class="nav-item" data-view="nation"><span>⚑</span>Nation</button>
+        <button class="nav-item" data-view="chronicle"><span>▤</span>Chronicle</button>
+      </nav>
+      <div class="side-spacer"></div>
+      <div class="season-card"><div class="season-icon">☼</div><div><b>Late Spring</b><small>Season 2 · Day <span id="daySide">14</span></small></div><div class="season-progress"><i></i></div></div>
+      <div class="profile-mini"><div class="avatar-mini" id="avatarMini">S</div><div><b id="miniName">Rimuru</b><small id="miniRace">Named Slime</small></div><button id="settingsBtn" title="Settings" aria-label="Settings">⚙</button></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span>JURA FOREST</span><b>/</b><strong id="topLocation">DWELLING OF THE STORM</strong></div>
+        <div class="top-actions"><div class="world-status"><span class="pulse"></span> WORLD STABLE</div><button class="icon-btn" id="helpBtn" aria-label="How to play">?</button></div>
+      </header>
+      <section class="view active" id="homeView">
+        <div class="welcome-row"><div><div class="eyebrow">A NEW WORLD AWAITS</div><h1>Build a home.<br><em>Shape a legend.</em></h1><p class="intro">The forest is full of possibility—and danger. What will your people become?</p></div><div class="player-chip"><div class="avatar-large">◉</div><div><span>YOUR ADVENTURER</span><b id="heroName">Rimuru Tempest</b><small id="heroTitle">Named Slime · Founder</small></div><button class="text-link" data-view="character">PROFILE ↗</button></div></div>
+        <div class="resource-strip" id="resourceStrip"></div>
+        <div class="dashboard-grid">
+          <article class="panel settlement-panel"><div class="panel-heading"><div><div class="eyebrow">YOUR FRONTIER</div><h2>Dwelling of the Storm</h2></div><span class="badge green">PEACEFUL</span></div>
+            <div class="world-map" aria-label="Illustrated map of your settlement"><div class="map-mist"></div><div class="map-label map-label-top">JURA FOREST</div><div class="map-river"></div><div class="map-path"></div><div class="map-tree t1">♠</div><div class="map-tree t2">♠</div><div class="map-tree t3">♠</div><div class="map-tree t4">♠</div><div class="map-tree t5">♠</div><div class="map-tree t6">♠</div><div class="map-tree t7">♠</div><div class="map-tree t8">♠</div><div class="map-hall"><span>⌂</span><small>NATION CORE</small></div><div class="map-hut hut-a">⌂</div><div class="map-hut hut-b">⌂</div><div class="map-workshop">⚒</div><div class="map-camp">♨</div><div class="map-player">✦</div><div class="map-compass">N<br>▲</div><div class="map-coords">SECTOR 04 · SAFE ZONE</div></div>
+            <div class="map-footer"><div><span class="tiny-icon">⌖</span><span><b>Territory</b><small id="territoryText">4 claimed plots</small></span></div><div><span class="tiny-icon">♟</span><span><b>Population</b><small id="populationText">6 settlers</small></span></div><button class="button button-quiet" data-view="nation">MANAGE NATION <span>→</span></button></div>
+          </article>
+          <article class="panel actions-panel"><div class="panel-heading"><div><div class="eyebrow">WHAT'S NEXT</div><h2>Make your mark</h2></div><span class="step-count" id="questCount">01 / 04</span></div>
+            <div class="quest-list" id="questList"></div>
+            <div class="action-divider"></div><div class="quick-actions"><button class="quick-action" id="forageBtn"><span class="qa-icon" style="background:#293628;color:#b0d49a">♣</span><span><b>Gather supplies</b><small>Send a foraging party</small></span><i>→</i></button><button class="quick-action" id="exploreBtn"><span class="qa-icon violet">⌕</span><span><b>Explore the forest</b><small>Find supplies & surprises</small></span><i>→</i></button><button class="quick-action" id="restBtn"><span class="qa-icon gold">☾</span><span><b>Rest at the hearth</b><small>Recover health & magicules</small></span><i>→</i></button></div>
+          </article>
+        </div>
+        <div class="lower-grid"><article class="panel activity-panel"><div class="panel-heading"><div><div class="eyebrow">LATEST DISPATCHES</div><h2>World activity</h2></div><button class="text-link" data-view="chronicle">VIEW ALL ↗</button></div><div id="activityFeed" class="activity-feed"></div></article><article class="panel tip-panel"><div class="tip-emblem">✧</div><div><div class="eyebrow">VOICE OF THE WORLD</div><h3 id="tipTitle">A name carries power.</h3><p id="tipText">Naming a fellow monster can spark an evolution—but it takes a great deal of magicules to give a name.</p><button class="text-link" id="tipNext">ANOTHER INSIGHT ↗</button></div></article></div>
+      </section>
+
+      <section class="view" id="characterView"><div class="page-title"><div class="eyebrow">YOUR SOUL, YOUR STORY</div><h1>Character</h1><p>Every life in this world leaves a mark.</p></div><div class="character-grid"><article class="panel character-card"><div class="character-art"><div class="art-orb"></div><div class="art-sigil">✦</div><div class="art-caption">STORM-BORN</div></div><div class="character-info"><span class="badge green" id="characterRaceBadge">NAMED SLIME</span><h2 id="characterName">Rimuru Tempest</h2><p>A curious soul reborn in the Jura Forest. A name given with trust became the beginning of a nation.</p><div class="character-stats" id="characterStats"></div><button class="button button-primary full" id="reincarnateBtn">BEGIN A NEW LIFE <span>↻</span></button><small class="subtle center">Reincarnation preserves part of your soul mastery.</small></div></article><div class="character-side"><article class="panel"><div class="eyebrow">LIFE'S PATH</div><h2>Evolution</h2><div class="evolution-track" id="evolutionTrack"></div></article><article class="panel"><div class="eyebrow">SOUL LEGACY</div><h2>Across lifetimes</h2><div class="legacy-stats" id="legacyStats"></div></article></div></div></section>
+
+      <section class="view" id="skillsView"><div class="page-title"><div class="eyebrow">VOICE OF THE WORLD</div><h1>Skill tree</h1><p>Awaken new abilities through experience and discovery.</p></div><div class="skill-layout"><div class="skill-tabs" id="skillTabs"><button class="selected" data-skilltab="unique">Unique</button><button data-skilltab="combat">Combat</button><button data-skilltab="craft">Crafting</button></div><article class="panel skill-panel"><div class="skill-header"><div><div class="eyebrow">UNIQUE SKILLS</div><h2>Predator's Path</h2></div><span class="badge purple" id="skillPoints">1 POINT AVAILABLE</span></div><p class="skill-intro">A rare talent born from your unusual reincarnation. Choose how it grows.</p><div class="skill-tree" id="skillTree"></div><div class="skill-foot"><span>Skill points are earned by exploring and completing milestones.</span><button class="button button-quiet" id="resetSkills">RESET PATH</button></div></article></div></section>
+
+      <section class="view" id="nationView"><div class="page-title"><div class="eyebrow">TOGETHER, WE THRIVE</div><h1>Your nation</h1><p>Small beginnings. A civilization built one promise at a time.</p></div><div class="nation-top"><article class="panel nation-banner"><div class="nation-crest">✦</div><div><div class="eyebrow">FEDERATION OF THE JURA</div><h2>Tempest</h2><p>Founded by Rimuru · A haven for every race</p></div><span class="badge green">LEVEL <b id="nationLevel">1</b></span></article><article class="panel nation-metrics" id="nationMetrics"></article></div><div class="nation-grid"><article class="panel"><div class="panel-heading"><div><div class="eyebrow">GROW THE SETTLEMENT</div><h2>Buildings</h2></div><span class="subtle" id="buildingCount">1 / 6 built</span></div><div id="buildingList" class="building-list"></div></article><article class="panel"><div class="panel-heading"><div><div class="eyebrow">PEOPLE OF TEMPEST</div><h2>Settlers</h2></div><button class="button button-small button-primary" id="recruitBtn">+ RECRUIT</button></div><div id="settlerList" class="settler-list"></div><div class="name-box"><div><b>Bestow a name</b><small>Spend magicules to inspire an evolution.</small></div><button class="button button-small button-quiet" id="nameBtn">NAME SETTLER · 18 ✧</button></div></article></div></section>
+
+      <section class="view" id="chronicleView"><div class="page-title"><div class="eyebrow">ALL THINGS LEAVE A TRACE</div><h1>Chronicle</h1><p>The story of your people, written as you play.</p></div><article class="panel chronicle-panel"><div class="chronicle-year">YEAR 01 <span>THE TEMPEST ERA</span></div><div id="chronicleList" class="chronicle-list"></div><div class="chronicle-end">✦ &nbsp; YOUR STORY IS STILL BEING WRITTEN &nbsp; ✦</div></article></section>
+      <footer class="footer-note"><span>✦</span> An original fan-made world inspired by the themes of reincarnation and nation-building. <span>BUILD 0.1.0</span></footer>
+    </main>
+    <aside class="right-rail"><div class="rail-heading"><span>YOUR VITALS</span><button class="rail-dots" aria-label="More options">···</button></div><div class="vitals-card"><div class="vital-row"><div><span>♥</span> VITALITY</div><b id="hpText">100 <small>/ 100</small></b></div><div class="meter"><i id="hpBar" class="health-bar"></i></div><div class="vital-row"><div><span>✧</span> MAGICULES</div><b id="mpText">62 <small>/ 100</small></b></div><div class="meter"><i id="mpBar" class="magic-bar"></i></div><div class="vital-row"><div><span>◈</span> EXISTENCE POINTS</div><b id="epText">24 <small>EP</small></b></div><div class="ep-meter"><i id="epBar"></i></div></div>
+      <div class="rail-section"><div class="rail-title">YOUR PARTY <span id="partyCount">03</span></div><div id="partyList" class="party-list"></div><button class="invite-btn" id="partyInvite">＋ INVITE A SETTLER</button></div>
+      <div class="rail-section"><div class="rail-title">THREATS NEARBY <span class="threat-signal">●</span></div><div class="threat-card"><div class="threat-icon">♟</div><div><b>Forest Wolfpack</b><small>Low threat · West ridge</small></div><span class="threat-dot"></span></div><button class="button button-danger full" id="huntBtn">HUNT WOLFPACK <span>⚔</span></button><small class="hint">Victory rewards EP and resources.</small></div>
+      <div class="rail-section objective"><div class="rail-title">DAILY INTENTION</div><p id="intentionText">Gather wood to raise your first home.</p><div class="daily-progress"><div><span id="intentionProgress">0 / 8</span><span id="intentionPct">0%</span></div><div class="meter"><i id="intentionBar"></i></div></div></div>
+      <div class="server-footer"><span class="pulse"></span> JURA REALM <b>·</b> <span id="onlineCount">72</span> ADVENTURERS</div>
+    </aside>
+  </div>
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden><div class="modal" role="dialog" aria-modal="true"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div class="modal-symbol" id="modalSymbol">✦</div><div class="eyebrow" id="modalEyebrow">VOICE OF THE WORLD</div><h2 id="modalTitle">A new beginning</h2><p id="modalBody"></p><div id="modalChoices" class="modal-choices"></div></div></div>
+  <script src="game.js"></script>
+</body>
+</html>
